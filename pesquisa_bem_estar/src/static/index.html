@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa Bem-estar dos Trabalhadores da Educação</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>Pesquisa Bem-estar Educação</h1>
+                </div>
+                <nav class="nav">
+                    <button id="loginBtn" class="btn btn-outline">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Área Restrita
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Section -->
+        <section id="homeSection" class="section active">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h2 class="hero-title">Pesquisa sobre Bem-estar dos Trabalhadores da Educação</h2>
+                        <p class="hero-description">
+                            Sua participação é fundamental para entendermos melhor as condições de trabalho 
+                            e bem-estar dos profissionais da educação municipal. Esta pesquisa é anônima 
+                            e seus dados serão utilizados exclusivamente para fins de melhoria das políticas educacionais.
+                        </p>
+                        <div class="hero-stats">
+                            <div class="stat">
+                                <i class="fas fa-users"></i>
+                                <span class="stat-number" id="totalRespostas">0</span>
+                                <span class="stat-label">Participantes</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-school"></i>
+                                <span class="stat-number">5</span>
+                                <span class="stat-label">Instituições</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-clock"></i>
+                                <span class="stat-number">5</span>
+                                <span class="stat-label">Minutos</span>
+                            </div>
+                        </div>
+                        <button id="iniciarPesquisaBtn" class="btn btn-primary btn-large">
+                            <i class="fas fa-play"></i>
+                            Iniciar Pesquisa
+                        </button>
+                    </div>
+                    <div class="hero-image">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Questionário Section -->
+        <section id="questionarioSection" class="section">
+            <div class="container">
+                <div class="questionario-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                        <span class="progress-text" id="progressText">1 de 5</span>
+                    </div>
+                    
+                    <div class="question-card" id="questionCard">
+                        <!-- Conteúdo da pergunta será inserido dinamicamente -->
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button id="voltarBtn" class="btn btn-outline" style="display: none;">
+                            <i class="fas fa-arrow-left"></i>
+                            Voltar
+                        </button>
+                        <button id="proximoBtn" class="btn btn-primary">
+                            Próximo
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultado Section -->
+        <section id="resultadoSection" class="section">
+            <div class="container">
+                <div class="resultado-container">
+                    <div class="resultado-header">
+                        <i class="fas fa-check-circle"></i>
+                        <h2>Obrigado por participar!</h2>
+                        <p>Sua resposta foi registrada com sucesso.</p>
+                    </div>
+                    
+                    <div class="resultado-content" id="resultadoContent">
+                        <!-- Conteúdo do resultado será inserido dinamicamente -->
+                    </div>
+                    
+                    <div class="resultado-actions">
+                        <button id="novaRespostaBtn" class="btn btn-outline">
+                            <i class="fas fa-redo"></i>
+                            Nova Resposta
+                        </button>
+                        <button id="compartilharBtn" class="btn btn-primary">
+                            <i class="fas fa-share"></i>
+                            Compartilhar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="loginSection" class="section">
+            <div class="container">
+                <div class="login-container">
+                    <div class="login-card">
+                        <div class="login-header">
+                            <i class="fas fa-lock"></i>
+                            <h2>Área Restrita</h2>
+                            <p>Acesso para gestores e administradores</p>
+                        </div>
+                        
+                        <form id="loginForm" class="login-form">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="senha">Senha</label>
+                                <input type="password" id="senha" name="senha" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i class="fas fa-sign-in-alt"></i>
+                                Entrar
+                            </button>
+                        </form>
+                        
+                        <div class="login-help">
+                            <p>Credenciais de teste:</p>
+                            <small>Admin: admin@educacao.sp.gov.br / admin123</small><br>
+                            <small>Gestor: gestor1@escola.edu.br / gestor123</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboardSection" class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2 id="dashboardTitle">Dashboard</h2>
+                    <div class="dashboard-actions">
+                        <button id="logoutBtn" class="btn btn-outline">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Sair
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="dashboard-content" id="dashboardContent">
+                    <!-- Conteúdo do dashboard será inserido dinamicamente -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Secretaria Municipal de Educação. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Carregando...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
